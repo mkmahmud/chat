@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Design Tokens
+   All tokens are registered in @theme so Tailwind v4 generates
+   utility classes for each one automatically.
+   ============================================================ */
+@theme inline {
+  /* --- Typography --- */
+  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+  --font-size-base: 1rem;
+  /* 16px */
+
+  /* --- Color palette --- */
+  /*
+   * Blue-50  #E3F2FD  — lightest background tint
+   * Blue-200 #90CAF9  — light interactive / border
+   * Blue-500 #2196F3  — primary action
+   * Blue-900 #0D47A1  — darkest / hover on primary
+   */
+
+  /* Primitive palette */
+  --color-brand-50: #E3F2FD;
+  --color-brand-200: #90CAF9;
+  --color-brand-500: #2196F3;
+  --color-brand-900: #0D47A1;
+
+  /* Semantic — background */
+  --color-bg-page: #ffffff;
+  --color-bg-subtle: #E3F2FD;
+  /* brand-50 */
+  --color-bg-overlay: rgba(0, 0, 0, 0.5);
+
+  /* Semantic — text */
+  --color-text-primary: #000000;
+  --color-text-secondary: #424242;
+  /* dark gray — accessible on white */
+  --color-text-muted: #757575;
+  --color-text-inverse: #ffffff;
+  --color-text-link: #2196F3;
+  /* brand-500 */
+
+  /* Semantic — surface (cards, inputs, modals) */
+  --color-surface: #ffffff;
+  --color-surface-hover: #E3F2FD;
+  /* brand-50 */
+
+  /* Semantic — border */
+  --color-border: #90CAF9;
+  /* brand-200 */
+  --color-border-input: #90CAF9;
+  --color-border-focus: #2196F3;
+  /* brand-500 */
+
+  /* Semantic — primary action */
+  --color-primary: #2196F3;
+  /* brand-500 */
+  --color-primary-hover: #0D47A1;
+  /* brand-900 */
+  --color-primary-fg: #ffffff;
+
+  /* Semantic — secondary / ghost action */
+  --color-secondary: #E3F2FD;
+  /* brand-50 */
+  --color-secondary-hover: #90CAF9;
+  /* brand-200 */
+  --color-secondary-fg: #0D47A1;
+  /* brand-900 */
+
+  /* Semantic — focus ring (used on all interactive elements) */
+  --color-focus-ring: #90CAF9;
+  /* brand-200, softer visible ring */
+
+  /* Semantic — error */
+  --color-error-bg: #fff5f5;
+  --color-error-border: #ffcdd2;
+  --color-error-text: #c62828;
+
+  /* --- Radii --- */
+  --radius-none: 0px;
+  /* Project standard: 0px border-radius everywhere */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-full: 9999px;
+  /* Kept only for Avatar circles */
+
+  /* --- Focus ring --- */
+  --ring-width: 2px;
+}
+
+/* ============================================================
+   Base / Reset
+   ============================================================ */
+*,
+*::before,
+*::after {
+  border-radius: 0;
+  /* enforce 0px border-radius by default */
+}
+
+html {
+  font-size: 16px;
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================
+   Global input baseline
+   Ensures outline-none + 2px focus ring across all inputs.
+   Individual components add their own border/background.
+   ============================================================ */
+input,
+textarea,
+select {
+  outline: none;
+  border-radius: 0;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  box-shadow: 0 0 0 var(--ring-width) var(--color-focus-ring);
+  border-color: var(--color-border-focus);
+}
