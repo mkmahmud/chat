@@ -41,7 +41,7 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
   return createPortal(
     <div
       ref={overlayRef}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-bg-overlay p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-bg-overlay/60 backdrop-blur-xs p-4 animate-in fade-in duration-150"
       onClick={(e) => {
         if (e.target === overlayRef.current) onClose();
       }}
@@ -49,16 +49,15 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
       aria-modal="true"
       aria-label={title}
     >
-      {/* border-radius: 0 via global CSS reset — no rounded-* class here */}
-      <div className="w-full max-w-lg bg-surface shadow-xl border border-border">
+      <div className="w-full max-w-lg bg-surface rounded-2xl shadow-2xl border border-border overflow-hidden animate-in zoom-in-95 duration-150">
         {/* Header */}
         {title && (
-          <div className="flex items-center justify-between border-b border-border px-6 py-4">
-            <h2 className="text-lg font-medium text-text-primary">{title}</h2>
+          <div className="flex items-center justify-between border-b border-border/40 px-6 py-4">
+            <h2 className="text-base font-bold text-text-primary">{title}</h2>
             <button
               onClick={onClose}
               className={[
-                'p-1 text-text-muted transition-colors',
+                'p-1.5 rounded-lg text-text-muted transition-colors',
                 'hover:text-text-primary hover:bg-surface-hover',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring',
               ].join(' ')}
@@ -66,8 +65,8 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
+                width="18"
+                height="18"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -83,7 +82,7 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
         )}
 
         {/* Body */}
-        <div className="px-6 py-4">{children}</div>
+        <div className="px-6 py-5">{children}</div>
       </div>
     </div>,
     document.body,

@@ -8,9 +8,11 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { useRouter } from 'next/navigation';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getMe } from '../api';
 import { getToken, clearToken } from '@/lib/auth/token';
+import { disconnectSocket } from '@/lib/socket/client';
 import type { User } from '@/shared/types/user';
 
 interface AuthContextValue {
@@ -32,6 +34,7 @@ const AuthContext = createContext<AuthContextValue | null>(null);
  */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
+  const router = useRouter();
   const [manualUser, setManualUser] = useState<User | null>(null);
 
   const hasToken = typeof window !== 'undefined' && !!getToken();
@@ -52,6 +55,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (error) {
       clearToken();
+      disconnectSocket();
     }
   }, [error]);
 
@@ -67,9 +71,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(() => {
     clearToken();
+    disconnectSocket();
     setManualUser(null);
-    queryClient.removeQueries({ queryKey: ['auth', 'me'] });
-  }, [queryClient]);
+    queryClient.clear();
+    router.replace('/login');
+  }, [queryClient, router]);
 
   return (
     <AuthContext.Provider

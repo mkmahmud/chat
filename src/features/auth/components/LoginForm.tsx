@@ -5,17 +5,6 @@ import { useLogin } from '../hooks/useLogin';
 import { Button } from '@/shared/components/ui/Button';
 import { ApiError } from '@/lib/api/client';
 
-/**
- * Login form component.
- *
- * Collects a phone number and name, then calls POST /auth/login.
- * - Validates that both fields are non-empty before submitting.
- * - Shows inline error messages from the API (e.g. validation errors).
- * - Shows a loading state while the request is in flight.
- *
- * No separate registration flow — if the phone number is new, the
- * API registers it automatically.
- */
 export function LoginForm() {
   const [phone, setPhone] = useState('');
   const [name, setName] = useState('');
@@ -57,11 +46,9 @@ export function LoginForm() {
           disabled={isLoading}
           required
           className={[
-            'w-full border border-border-input bg-surface px-3.5 py-2.5 text-sm text-text-primary',
-            'placeholder:text-text-muted',
-            // outline-none + 2px focus ring via globals.css baseline;
-            // additionally shift border color on focus
-            'focus:border-border-focus',
+            'w-full border border-border-input bg-surface px-4 py-2.5 text-sm text-text-primary rounded-xl',
+            'placeholder:text-text-muted transition-all',
+            'focus:border-border-focus focus:ring-2 focus:ring-focus-ring/30',
             'disabled:cursor-not-allowed disabled:opacity-60',
           ].join(' ')}
         />
@@ -83,9 +70,9 @@ export function LoginForm() {
           disabled={isLoading}
           required
           className={[
-            'w-full border border-border-input bg-surface px-3.5 py-2.5 text-sm text-text-primary',
-            'placeholder:text-text-muted',
-            'focus:border-border-focus',
+            'w-full border border-border-input bg-surface px-4 py-2.5 text-sm text-text-primary rounded-xl',
+            'placeholder:text-text-muted transition-all',
+            'focus:border-border-focus focus:ring-2 focus:ring-focus-ring/30',
             'disabled:cursor-not-allowed disabled:opacity-60',
           ].join(' ')}
         />
@@ -94,7 +81,7 @@ export function LoginForm() {
       {errorMessage && (
         <div
           role="alert"
-          className="border border-error-border bg-error-bg px-3.5 py-2.5 text-sm text-error-text"
+          className="rounded-xl border border-error-border bg-error-bg px-4 py-3 text-sm text-error-text"
         >
           {errorMessage}
         </div>
@@ -111,7 +98,7 @@ export function LoginForm() {
         {isLoading ? 'Signing in…' : 'Sign in'}
       </Button>
 
-      <p className="text-center text-sm text-text-muted">
+      <p className="text-center text-xs text-text-muted">
         New number? No worries — an account is created automatically.
       </p>
     </form>

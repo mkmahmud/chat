@@ -29,10 +29,8 @@ export function Avatar({ name, size = 'md', className = '' }: AvatarProps) {
   return (
     <span
       className={[
-        // brand-50 background, brand-900 text — uses design tokens
-        'inline-flex shrink-0 items-center justify-center font-medium select-none',
-        'bg-secondary text-secondary-fg',
-        // rounded-full is the one intentional exception to the 0px radius rule
+        'inline-flex shrink-0 items-center justify-center font-bold select-none',
+        'bg-secondary text-primary border border-border',
         'rounded-full',
         sizeStyles[size],
         className,

@@ -1,2 +1,20 @@
-// Groups feature — will be implemented in a future task
-export {};
+import type { Conversation } from '@/features/conversations/types';
+
+export interface CreateGroupRequest {
+  name: string;
+  participantIds: string[];
+}
+
+export type CreateGroupResponse = Conversation;
+
+export interface AddParticipantsRequest {
+  userIds: string[];
+}
+
+export interface PromoteAdminRequest {
+  userId: string;
+}
+
+export interface RenameGroupRequest {
+  name: string;
+}
