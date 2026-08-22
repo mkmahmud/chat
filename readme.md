@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Echo — Real-Time Chat Application
+
+A real-time messaging web application built with Next.js 16, React 19, Tailwind CSS v4, TanStack Query, and Socket.io.
+
+#live https://taghyeer.mkmahmud.dev
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js 16.3 (App Router, Turbopack)
+- **UI & State:** React 19, TypeScript 5, TanStack Query v5 (React Query)
+- **Styling:** Tailwind CSS v4 (Dark design system with Emerald `#10B981` accents)
+- **Real-Time Communication:** Socket.io Client (`socket.io-client`)
+- **API & Protocol:** REST (Auth, History, Pagination) + WebSockets (Real-time delivery)
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### 1. Prerequisites
+- **Node.js:** v18.17+ or v20+
+- **npm** / **pnpm** / **yarn**
 
+### 2. Installation
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Clone or navigate to the project directory
+cd tagyheer
+
+# Install dependencies
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. Environment Configuration
+Create a `.env.local` or `.env` file in the root directory:
+```env
+NEXT_PUBLIC_API_BASE_URL=https://frontend-task-chatapp.onrender.com/api
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Running Locally
+```bash
+# Start development server (Turbopack)
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 5. Production Build
+```bash
+# Build optimized production bundle
+npm run build
 
-## Learn More
+# Start production server
+npm start
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Core Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Direct & Group Chats:** 1-to-1 direct messaging and multi-member group conversations with admin promotion and member management.
+- **Real-Time Delivery:** Instant bi-directional messaging over WebSockets (`message:new`, `conversation:updated`).
+- **Responsive Multi-Pane Interface:**
+  - **Desktop:** Compact NavRail + Conversation Sidebar + Center Chat Thread + Collapsible Profile/Group Details Panel.
+  - **Mobile:** Dedicated Conversation List with Floating Action Button (FAB) and full-screen thread details with native back navigation.
+- **Smart Timeline & Bubbles:** Dynamic date separators (`Today, 2:45 PM`, `Yesterday`, etc.) and click-to-expand message timestamps with delivery indicators (`✓✓`).
+- **Empty State & Quick Invite:** Geometric radiating welcome screen with instant clipboard URL copy.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Documentation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- 📄 **Part 3 Write-Up (Thought Process):** [docs/writeup.md](docs/writeup.md)
+- 📡 **API Documentation:** [docs/api.document.md](docs/api.document.md)
